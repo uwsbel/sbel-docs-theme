@@ -5,17 +5,13 @@
   <img alt="Demo home page in the dark scheme" src="demo/screenshots/home-dark.png" width="49%">
 </p>
 
-[Simulation Based Engineering Lab](https://sbel.wisc.edu/) branding for [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) docs. It keeps a minimal Material look and adds the SBEL logo, favicons, a lab credit in the footer and links to the lab's other projects.
+[Simulation Based Engineering Lab](https://sbel.wisc.edu/) branding for [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). It adds the SBEL logo, favicons, a footer lab credit and links to the lab's other projects on top of a minimal Material look.
 
 ## Use it
 
-Add the package to the docs requirements.
-
 ```
-mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.1.1
+mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.2.0
 ```
-
-Turn on the plugin with the Material theme.
 
 ```yaml
 theme:
@@ -35,54 +31,70 @@ plugins:
   - sbel
 ```
 
-[demo/mkdocs.yml](demo/mkdocs.yml) has a complete config with the color scheme toggle and the recommended features.
-
-## What it adds
-
-- Header with the SBEL logo and the project name, linked to the docs home. Phones show the logo mark only.
-- Footer credit with the SBEL logo linked to the lab site, a "developed at" line and the other lab projects.
-- Lab social links appended to `extra.social`.
-- Favicons (SVG, ICO, 32px PNG and an Apple touch icon) unless the project sets `theme.favicon`.
-- `base.css`, the shared minimal restyle of Material, and `sbel.css`, the brand layer. Both load before the project's own `extra_css`, so project rules win.
-
-Partials in a project's `custom_dir` still override the ones here.
-
-## Lab data
-
-[src/mkdocs_sbel/sbel.yml](src/mkdocs_sbel/sbel.yml) is the central list of lab details, social links and projects. Each site leaves itself out of "More from SBEL" by matching its `repo_url` or `site_url` against a project's `url`, `repo` or `docs`. To add a project, add it to `sbel.yml`, bump the version and tag a release.
-
-A project can override any field under `extra.sbel` in its own `mkdocs.yml`.
+See [demo/mkdocs.yml](demo/mkdocs.yml) for a full config. Project `extra_css` and `custom_dir` partials override the theme.
 
 ## Options
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `base` | `true` | Load `base.css`. Set it to `false` to keep only the brand layer on top of stock Material |
-| `more` | `true` | Show the other lab projects in the footer |
+| `base` | `true` | Load the minimal Material restyle under the brand layer |
+| `more` | `true` | List the other lab projects in the footer |
 | `social` | `true` | Add the lab social links |
+| `math` | `false` | Render `$...$` and `$$...$$` with KaTeX |
+| `files` | `{}` | Copy files or folders into the site, as `destination: source` |
+
+Lab details and projects live in [sbel.yml](src/mkdocs_sbel/sbel.yml), and a site can override any of them under `extra.sbel`. A site leaves itself out of the project list when its `repo_url` or `site_url` matches.
+
+## Project pages
+
+<p>
+  <img alt="Demo project page in the light scheme" src="demo/screenshots/project-light.png" width="49%">
+  <img alt="Demo project page in the dark scheme" src="demo/screenshots/project-dark.png" width="49%">
+</p>
+
+For a one-page paper site, set the template in the front matter. Each `##` section becomes a band, and the sidebars and tabs are hidden.
 
 ```yaml
-plugins:
-  - sbel:
-      base: false
+---
+template: sbel-project.html
+title: A Paper Title
+authors:
+  - name: First Author
+    url: https://example.com
+    affiliation: 1
+  - name: Second Author
+    affiliation: [1, 2]
+affiliations:
+  - Simulation Based Engineering Lab, University of Wisconsin–Madison
+  - Another Department
+venue: Conference 2026
+links:
+  - name: Paper
+    url: paper.pdf
+    icon: material/file-document
+teaser:
+  image: figures/teaser.png
+  caption: What the teaser shows.
+abstract: >
+  The abstract, with Markdown and $math$.
+bibtex: |
+  @article{author2026title, ...}
+---
 ```
 
-## Logo
+Wrap figures in `<div class="sbel-project__row" markdown>` to place them side by side. See [demo/project/](demo/project/), live at [uwsbel.github.io/sbel-docs-theme/project](https://uwsbel.github.io/sbel-docs-theme/project/).
 
-[scripts/sbel_logo.py](scripts/sbel_logo.py) rebuilds every logo asset from geometry. The mark is four identical bars on one baseline, tilted 50°, 50°, 32.5° and 15°, with each bar's top corner resting on the next. The wordmark is squared lettering on a 100-unit cap grid. It needs Inkscape and ImageMagick for the PNG and ICO exports.
+## Development
+
+```
+pip install -e .
+mkdocs serve -f demo/mkdocs.yml
+mkdocs serve -f demo/project/mkdocs.yml
+```
+
+The [demo](https://uwsbel.github.io/sbel-docs-theme/) covers every component. Retake the screenshots in [demo/screenshots/](demo/screenshots/) at 1280×1080 and 2x after visual changes. [scripts/sbel_logo.py](scripts/sbel_logo.py) rebuilds the logo assets and needs Inkscape and ImageMagick.
 
 ```
 python scripts/sbel_logo.py src/mkdocs_sbel/templates/assets/sbel
 mv src/mkdocs_sbel/templates/assets/sbel/sbel-logo.html src/mkdocs_sbel/templates/partials/
 ```
-
-## Demo
-
-[demo/](demo/) is a small docs site for a fictional project, live at [uwsbel.github.io/sbel-docs-theme](https://uwsbel.github.io/sbel-docs-theme/). It has a home page with a hero, cards and code tabs, a getting started page, a guide, a reference page with tables and definition lists, and a page that shows every component. Use it to check theme changes in both color schemes.
-
-```
-pip install -e .
-mkdocs serve -f demo/mkdocs.yml
-```
-
-The screenshots in [demo/screenshots/](demo/screenshots/) are the demo home page at 1280×1080 and 2x scale, in light and dark. Retake them after any visual change.

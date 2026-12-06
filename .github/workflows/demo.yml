@@ -23,6 +23,7 @@ jobs:
           python-version: "3.12"
       - run: pip install .
       - run: mkdocs build -f demo/mkdocs.yml -d ../site
+      - run: mkdocs build -f demo/project/mkdocs.yml -d ../../site/project
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
