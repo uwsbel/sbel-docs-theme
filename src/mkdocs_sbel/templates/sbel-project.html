@@ -1,0 +1,83 @@
+{#-
+  Academic project page. A page opts in with `template: sbel-project.html` and sets title, authors,
+  affiliations, venue, links, teaser, abstract and bibtex in its front matter. The plugin checks the
+  front matter and turns the abstract, each ## section of the body and the BibTeX into bands.
+-#}
+{% extends "main.html" %}
+
+{% block site_nav %}{% endblock %}
+
+{% block hero %}
+  {% set meta = page.meta %}
+  {% set numbered = (meta.affiliations or []) | length > 1 %}
+  <div class="sbel-project">
+
+    <section class="sbel-project__header">
+      <div class="sbel-project__column sbel-project__column--wide">
+        <h1 class="sbel-project__title">{{ meta.title }}</h1>
+
+        {% if meta.authors %}
+          <p class="sbel-project__authors">
+            {% for author in meta.authors %}
+              {% set refs = [author.affiliation] if author.affiliation is number else (author.affiliation or []) %}
+              <span class="sbel-project__author">
+                {%- if author.url -%}
+                  <a href="{{ author.url }}">{{ author.name }}</a>
+                {%- else -%}
+                  {{ author.name }}
+                {%- endif -%}
+                {%- if numbered and refs -%}<sup>{{ refs | join(",") }}</sup>{%- endif -%}
+              </span>
+            {% endfor %}
+          </p>
+        {% endif %}
+
+        {% if meta.affiliations %}
+          <p class="sbel-project__affiliations">
+            {% for affiliation in meta.affiliations %}
+              <span>{% if numbered %}<sup>{{ loop.index }}</sup>{% endif %}{{ affiliation }}</span>
+            {% endfor %}
+          </p>
+        {% endif %}
+
+        {% if meta.venue %}
+          <p class="sbel-project__venue">{{ meta.venue }}</p>
+        {% endif %}
+
+        {% if meta.links %}
+          <div class="sbel-project__links">
+            {% for link in meta.links %}
+              {% set external = "://" in link.url or link.url.startswith("mailto:") %}
+              <a class="sbel-project__button" href="{{ link.url if external else link.url | url }}">
+                {% if link.icon %}
+                  <span class="sbel-project__icon">{% include ".icons/" ~ link.icon ~ ".svg" %}</span>
+                {% endif %}
+                <span>{{ link.name }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if meta.teaser %}
+      <section class="sbel-project__teaser">
+        <div class="sbel-project__column sbel-project__column--wide">
+          <figure>
+            <img src="{{ meta.teaser.image | url }}" alt="{{ meta.teaser.alt or meta.teaser.caption or meta.title }}">
+            {% if meta.teaser.caption %}
+              <figcaption>{{ meta.teaser.caption }}</figcaption>
+            {% endif %}
+          </figure>
+        </div>
+      </section>
+    {% endif %}
+
+    <div class="sbel-project__bands" data-md-component="content">
+      {{ page.content }}
+    </div>
+
+  </div>
+{% endblock %}
+
+{% block container %}{% endblock %}

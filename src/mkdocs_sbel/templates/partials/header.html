@@ -13,9 +13,12 @@
       <span>{{ config.site_name }}</span>
     </a>
     <ul class="md-tabs__list sbel-header__sections" aria-label="{{ lang.t('tabs') }}" data-md-component="tabs">
-      {% for nav_item in nav.items %}
-        {{ item.render(nav_item) }}
-      {% endfor %}
+      {#- A single page or a project page has no sections to list, and the empty list still fills the gap. -#}
+      {% if nav.items | length > 1 and not (page and page.meta and page.meta.template == "sbel-project.html") %}
+        {% for nav_item in nav.items %}
+          {{ item.render(nav_item) }}
+        {% endfor %}
+      {% endif %}
     </ul>
     {% if config.theme.palette %}
       {% if not config.theme.palette is mapping %}
