@@ -125,15 +125,6 @@
 }
 
 @media screen and (min-width: 76.25em) {
-    .md-nav--primary .md-nav__item--nested > .md-nav {
-        margin-left: 0.5rem;
-        border-left: 1px solid var(--sbel-rule);
-    }
-
-    .md-nav--primary .md-nav__item--nested > .md-nav:not(:has(.md-nav__item)) {
-        border-left: none;
-    }
-
     .md-nav--primary > .md-nav__title {
         display: none;
     }

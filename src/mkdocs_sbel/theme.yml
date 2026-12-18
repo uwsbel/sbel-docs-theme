@@ -20,8 +20,6 @@ palette:
 
 features:
   - navigation.instant
-  - navigation.sections
-  - navigation.indexes
   - navigation.top
   - search.suggest
   - search.highlight

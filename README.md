@@ -10,7 +10,7 @@
 ## Use it
 
 ```
-mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.4.0
+mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.5.0
 ```
 
 ```yaml
