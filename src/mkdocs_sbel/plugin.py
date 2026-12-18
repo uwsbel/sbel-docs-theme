@@ -16,6 +16,8 @@ from mkdocs.structure.files import File
 PACKAGE = Path(__file__).parent
 TEMPLATES = PACKAGE / "templates"
 DATA = PACKAGE / "sbel.yml"
+THEME_DEFAULTS = PACKAGE / "theme.yml"
+MATERIAL_FONT = {"text": "Roboto", "code": "Roboto Mono"}
 MATERIAL_FAVICON = "assets/images/favicon.png"
 FAVICON = "assets/sbel/favicon-32.png"
 BASE_STYLE = "assets/sbel/base.css"
@@ -47,9 +49,19 @@ def merge(base: dict, override: dict | None) -> dict:
     return result
 
 
-def load_lab() -> dict:
-    with DATA.open(encoding="utf-8") as f:
+def load(path: Path) -> dict:
+    with path.open(encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def fill_theme(theme) -> None:
+    defaults = load(THEME_DEFAULTS)
+    if theme.get("font") == MATERIAL_FONT:
+        theme["font"] = defaults["font"]
+    if not theme.get("palette"):
+        theme["palette"] = defaults["palette"]
+    if not theme.get("features"):
+        theme["features"] = defaults["features"]
 
 
 def is_project(page) -> bool:
@@ -107,6 +119,8 @@ class SbelPlugin(BasePlugin[SbelConfig]):
         position = 1 if getattr(theme, "_custom_dir", None) else 0
         theme.dirs.insert(position, str(TEMPLATES))
 
+        fill_theme(theme)
+
         if theme["favicon"] == MATERIAL_FAVICON:
             theme["favicon"] = FAVICON
 
@@ -125,7 +139,7 @@ class SbelPlugin(BasePlugin[SbelConfig]):
                 if script not in scripts:
                     config.extra_javascript.append(script)
 
-        lab = merge(load_lab(), config.extra.get("sbel"))
+        lab = merge(load(DATA), config.extra.get("sbel"))
         own = {normalize(config.repo_url), normalize(config.site_url)} - {""}
         projects = lab.get("projects") or []
         if self.config.more:

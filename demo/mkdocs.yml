@@ -7,36 +7,6 @@ strict: true
 
 theme:
   name: material
-  font:
-    text: IBM Plex Sans
-    code: IBM Plex Mono
-  palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
-  features:
-    - navigation.instant
-    - navigation.tracking
-    - navigation.sections
-    - navigation.indexes
-    - navigation.top
-    - navigation.footer
-    - search.highlight
-    - search.suggest
-    - content.code.copy
-    - content.tabs.link
-    - toc.follow
 
 markdown_extensions:
   - admonition

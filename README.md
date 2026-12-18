@@ -10,28 +10,18 @@
 ## Use it
 
 ```
-mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.2.0
+mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.3.0
 ```
 
 ```yaml
 theme:
   name: material
-  font:
-    text: IBM Plex Sans
-    code: IBM Plex Mono
-  palette:
-    - scheme: default
-      primary: custom
-      accent: custom
-    - scheme: slate
-      primary: custom
-      accent: custom
 plugins:
   - search
   - sbel
 ```
 
-See [demo/mkdocs.yml](demo/mkdocs.yml) for a full config. Project `extra_css` and `custom_dir` partials override the theme.
+The plugin sets IBM Plex fonts, the lab's light and dark palettes with a toggle, and a core set of Material features from [theme.yml](src/mkdocs_sbel/theme.yml). A site that sets its own `font`, `palette` or `features` under `theme` keeps them. See [demo/mkdocs.yml](demo/mkdocs.yml) for a full config. Project `extra_css` and `custom_dir` partials override the theme.
 
 ## Options
 
