@@ -10,7 +10,7 @@
 ## Use it
 
 ```
-mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.3.0
+mkdocs-sbel @ git+https://github.com/uwsbel/sbel-docs-theme@v0.4.0
 ```
 
 ```yaml
@@ -42,7 +42,7 @@ Lab details and projects live in [sbel.yml](src/mkdocs_sbel/sbel.yml), and a sit
   <img alt="Demo project page in the dark scheme" src="demo/screenshots/project-dark.png" width="49%">
 </p>
 
-For a one-page paper site, set the template in the front matter. Each `##` section becomes a band, and the sidebars and tabs are hidden.
+For a one-page paper site, set the template in the front matter. Each `##` section becomes a band, and the sidebars are hidden.
 
 ```yaml
 ---

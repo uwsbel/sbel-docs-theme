@@ -95,60 +95,13 @@
 
 [dir="ltr"] .md-header__title.sbel-header__name,
 .md-header__title.sbel-header__name {
-    flex-grow: 0;
+    flex-grow: 1;
     flex-shrink: 0;
     margin: 0 1.6rem 0 0.6rem;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--md-default-fg-color);
     line-height: 2.4rem;
-}
-
-.sbel-header__sections {
-    display: flex;
-    flex-grow: 1;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-.sbel-header__sections .md-tabs__item {
-    height: auto;
-    padding: 0 0.6rem;
-}
-
-.sbel-header__sections .md-tabs__link {
-    display: block;
-    margin: 0;
-    font-size: 0.75rem;
-    line-height: 2.4rem;
-    opacity: 1;
-    color: var(--md-default-fg-color--light);
-}
-
-.sbel-header__sections .md-tabs__item--active .md-tabs__link,
-.sbel-header__sections .md-tabs__link:hover {
-    color: var(--md-default-fg-color);
-}
-
-.sbel-header__sections .md-tabs__item--active .md-tabs__link {
-    text-decoration: underline;
-    text-underline-offset: 0.45em;
-    text-decoration-thickness: 1px;
-}
-
-@media screen and (max-width: 76.1875em) {
-    .sbel-header__sections {
-        display: none;
-    }
-
-    [dir="ltr"] .md-header__title.sbel-header__name,
-    .md-header__title.sbel-header__name {
-        flex-grow: 1;
-    }
 }
 
 .md-header__button.md-logo,
